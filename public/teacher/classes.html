@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Classes | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Teacher navigation">
+                <a href="/teacher/dashboard?role=teacher">Dashboard</a>
+                <a href="/teacher/classes?role=teacher" aria-current="page">Classes</a>
+                <a href="/teacher/grades?role=teacher">Grades</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">TC</span>
+                <h1 id="page-title" class="portal-heading">My Classes<span class="title-dot" aria-hidden="true">.</span></h1>
+                <p><strong>Teacher:</strong> Jamie Santos</p>
+                <div class="portal-table-wrap">
+                    <table class="portal-table">
+                        <caption>Teaching assignments</caption>
+                        <thead><tr><th scope="col">Subject</th><th scope="col">Section</th><th scope="col">Schedule</th><th scope="col">Students</th></tr></thead>
+                        <tbody>
+                            <tr><td>Special Topics in Web and Mobile 1</td><td>BSIT 3A</td><td>Thursday, 1:00–3:00 PM</td><td>28</td></tr>
+                            <tr><td>Web Development</td><td>BSIT 2A</td><td>Monday, 9:00–11:00 AM</td><td>30</td></tr>
+                            <tr><td>Programming Fundamentals</td><td>BSIT 1A</td><td>Tuesday, 10:00 AM–12:00 PM</td><td>32</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

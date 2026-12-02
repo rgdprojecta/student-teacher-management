@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Grades | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Student navigation">
+                <a href="/student/dashboard?role=student">Dashboard</a>
+                <a href="/student/grades?role=student" aria-current="page">Grades</a>
+                <a href="/student/enrollment?role=student">Enrollment</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">ST</span>
+                <h1 id="page-title" class="portal-heading">My Grades<span class="title-dot" aria-hidden="true">.</span></h1>
+                <p><strong>Student:</strong> Alex Reyes &middot; 2026-0001</p>
+                <div class="portal-table-wrap">
+                    <table class="portal-table">
+                        <caption>First-semester grades</caption>
+                        <thead><tr><th scope="col">Subject code</th><th scope="col">Subject</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Remarks</th></tr></thead>
+                        <tbody>
+                            <tr><td>ELEC 3</td><td>Special Topics in Web and Mobile 1</td><td>3</td><td>1.75</td><td>Passed</td></tr>
+                            <tr><td>IT 301</td><td>Database Management</td><td>3</td><td>2.00</td><td>Passed</td></tr>
+                            <tr><td>IT 302</td><td>Systems Analysis and Design</td><td>3</td><td>1.75</td><td>Passed</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

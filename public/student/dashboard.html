@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Student navigation">
+                <a href="/student/dashboard?role=student" aria-current="page">Dashboard</a>
+                <a href="/student/grades?role=student">Grades</a>
+                <a href="/student/enrollment?role=student">Enrollment</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">ST</span>
+                <h1 id="page-title" class="portal-heading">Student Dashboard<span class="title-dot" aria-hidden="true">.</span></h1>
+                <div class="portal-grid">
+                    <article class="portal-card">
+                        <h2>Student profile</h2>
+                        <p><strong>Name:</strong> Alex Reyes</p>
+                        <p><strong>Student ID:</strong> 2026-0001</p>
+                        <p><strong>Program:</strong> BS Information Technology</p>
+                        <p><strong>Year level:</strong> Third year</p>
+                    </article>
+                    <article class="portal-card">
+                        <h2>Enrollment</h2>
+                        <p><span class="portal-status">Enrolled</span></p>
+                        <p>First semester, academic year 2026–2027.</p>
+                    </article>
+                </div>
+                <div class="portal-actions">
+                    <a class="button" href="/student/grades?role=student">View my grades <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/student/enrollment?role=student">View enrollment information</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

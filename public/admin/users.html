@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Administrator navigation">
+                <a href="/admin/dashboard?role=admin">Dashboard</a>
+                <a href="/admin/users?role=admin" aria-current="page">Users</a>
+                <a href="/admin/settings?role=admin">Settings</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">AD</span>
+                <h1 id="page-title" class="portal-heading">Manage Users<span class="title-dot" aria-hidden="true">.</span></h1>
+                <div class="portal-table-wrap">
+                    <table class="portal-table">
+                        <caption>User directory</caption>
+                        <thead><tr><th scope="col">Account</th><th scope="col">User group</th><th scope="col">Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Demo Administrator</td><td>Admin</td><td>Active</td></tr>
+                            <tr><td>Alex Reyes</td><td>Student</td><td>Active</td></tr>
+                            <tr><td>Jamie Santos</td><td>Teacher</td><td>Active</td></tr>
+                            <tr><td>Morgan Cruz</td><td>Non-teaching staff</td><td>Active</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

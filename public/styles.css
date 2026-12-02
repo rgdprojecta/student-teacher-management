@@ -1,0 +1,404 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 32px;
+    font-family: Arial, sans-serif;
+    color: #24342a;
+    background: #f4f7f4;
+    line-height: 1.5;
+}
+
+.site-wrapper {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1080px;
+    min-height: calc(100vh - 64px);
+    margin: 0 auto;
+}
+
+.site-header {
+    padding: 24px 20px;
+    background: #eaf2eb;
+    border: 1px solid #d5e2d7;
+    border-radius: 8px;
+}
+
+main {
+    min-width: 0;
+}
+
+a {
+    color: #36594a;
+    text-underline-offset: 3px;
+}
+
+.brand {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+}
+
+nav a {
+    padding: 8px 10px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background: #dceade;
+}
+
+nav a[aria-current="page"] {
+    border-left-color: #52735d;
+    font-weight: bold;
+}
+
+a:focus-visible {
+    outline: 2px solid #36594a;
+    outline-offset: 3px;
+}
+
+.page-panel {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dce6de;
+    border-radius: 8px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+p {
+    margin: 0 0 12px;
+}
+
+.brand-mark,
+.page-number,
+.title-dot {
+    display: none;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    position: static;
+}
+
+.portal-grid {
+    margin: 24px 0;
+}
+
+.portal-card {
+    min-width: 0;
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #dce2d9;
+}
+
+.portal-card p:last-child {
+    margin-bottom: 0;
+}
+
+.button {
+    display: inline-block;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.portal-role-grid .portal-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.portal-role-grid h2 {
+    margin-bottom: 0;
+}
+
+.portal-role-grid .button {
+    flex-shrink: 0;
+}
+
+.portal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.portal-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+caption {
+    margin-bottom: 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+th,
+td {
+    border-bottom: 1px solid #dce2d9;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eef2ec;
+}
+
+.student-form {
+    max-width: 380px;
+    margin-top: 24px;
+}
+
+.student-form .form-field {
+    margin-bottom: 16px;
+}
+
+.student-form label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.student-form input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cfdcd1;
+    font: inherit;
+    color: inherit;
+    background: white;
+}
+
+.student-form input:focus-visible {
+    outline: 2px solid #36594a;
+    outline-offset: 2px;
+}
+
+.student-form button,
+.student-row-actions button {
+    padding: 8px 14px;
+    border: 1px solid #3f7155;
+    font: inherit;
+    color: #ffffff;
+    background: #3f7155;
+    cursor: pointer;
+}
+
+.student-form button:hover,
+.student-row-actions button:hover {
+    background: #315b43;
+}
+
+.student-form.student-management-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    max-width: 680px;
+}
+
+.student-management-form .form-field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.student-form.student-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px 12px;
+    max-width: 680px;
+    margin-top: 28px;
+}
+
+.student-search-form .form-field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.student-search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.student-search-actions button[type="button"] {
+    background: white;
+    color: #36594a;
+    border-color: #b9ccbc;
+}
+
+.student-search-help {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+}
+
+.student-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+
+.student-form-actions button[type="button"],
+.student-row-actions button {
+    background: white;
+    color: #36594a;
+    border-color: #b9ccbc;
+}
+
+.student-form button:focus-visible,
+.student-row-actions button:focus-visible {
+    outline: 2px solid #36594a;
+    outline-offset: 2px;
+}
+
+.student-form button:disabled,
+.student-row-actions button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.student-status {
+    margin: 16px 0;
+    color: #36594a;
+}
+
+.student-status:empty {
+    display: none;
+}
+
+.student-status[data-error="true"] {
+    color: #923c36;
+}
+
+.student-table {
+    min-width: 640px;
+}
+
+.student-table td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.student-table th:last-child,
+.student-table td:last-child {
+    width: 150px;
+}
+
+.student-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.student-row-actions button {
+    padding: 6px 10px;
+}
+
+@media (max-width: 760px) {
+    body {
+        margin: 16px;
+    }
+
+    .site-wrapper {
+        display: block;
+        min-height: 0;
+    }
+
+    .site-header {
+        margin-bottom: 24px;
+        padding: 0 0 16px;
+        border-right: 0;
+        border-bottom: 1px solid #dce2d9;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+
+    nav a {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+    }
+
+    nav a[aria-current="page"] {
+        border-bottom-color: #52735d;
+    }
+}
+
+@media (max-width: 560px) {
+    .student-form.student-management-form,
+    .student-form.student-search-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .portal-role-grid .portal-card {
+        display: block;
+    }
+
+    .portal-role-grid .button {
+        margin-top: 8px;
+    }
+}
+
+/* Small table accents; keep the original portal layout. */
+.student-table {
+    border: 1px solid #cbd9ce;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.student-table th {
+    color: #ffffff;
+    background: #47745a;
+}
+
+.student-table tbody tr:nth-child(even) {
+    background: #f5f9f5;
+}
+
+.student-table tbody tr:hover {
+    background: #e6f1e8;
+}

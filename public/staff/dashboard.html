@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Teaching Staff Dashboard | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Non-teaching staff navigation">
+                <a href="/staff/dashboard?role=staff" aria-current="page">Dashboard</a>
+                <a href="/staff/records?role=staff">Records</a>
+                <a href="/staff/services?role=staff">Services</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">NS</span>
+                <h1 id="page-title" class="portal-heading">Staff Dashboard</h1>
+                <div class="portal-grid">
+                    <article class="portal-card">
+                        <h2>Staff profile</h2>
+                        <p><strong>Staff member:</strong> Morgan Cruz</p>
+                        <p><strong>Office:</strong> Campus Administration</p>
+                    </article>
+                    <article class="portal-card">
+                        <h2>Office records</h2>
+                        <p class="portal-stat">3</p>
+                    </article>
+                </div>
+                <div class="portal-actions">
+                    <a class="button" href="/staff/records?role=staff">View office records <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/staff/services?role=staff">View campus services</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

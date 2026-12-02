@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student management | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home">Campus Portal</a>
+            <nav aria-label="Main navigation">
+                <a href="/home">Home</a>
+                <a href="/api/addStudent" aria-current="page">Students</a>
+                <a href="/api/addTeacher">Teachers</a>
+            </nav>
+        </header>
+        <main id="main-content">
+            <section class="page-panel" aria-labelledby="page-title">
+                <h1 id="page-title">Student management</h1>
+                <!-- Student form -->
+                <form id="student-form" class="student-form student-management-form" method="post" action="/api/addStudent">
+                    <div class="form-field">
+                        <label for="student-name">Name</label>
+                        <input type="text" id="student-name" name="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="student-email">Email</label>
+                        <input type="email" id="student-email" name="email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="student-course">Course</label>
+                        <input type="text" id="student-course" name="course" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="student-year-level">Year level</label>
+                        <input type="number" id="student-year-level" name="yearLevel" min="1" max="4" required>
+                    </div>
+                    <div class="student-form-actions">
+                        <button id="save-student" type="submit">Add student</button>
+                        <button id="cancel-edit" type="button" hidden>Cancel</button>
+                    </div>
+                </form>
+                <form id="student-search-form" class="student-form student-search-form" role="search">
+                    <div class="form-field">
+                        <label for="student-search">Search student by email</label>
+                        <input type="search" id="student-search" name="email" placeholder="student@example.com" maxlength="254" aria-describedby="student-search-help">
+                    </div>
+                    <div class="student-search-actions">
+                        <button id="search-student" type="submit">Search</button>
+                        <button id="clear-search" type="button">Show all</button>
+                    </div>
+                    <p id="student-search-help" class="student-search-help">Enter an exact email address to show one matching student.</p>
+                </form>
+                <p id="student-status" class="student-status" role="status" aria-live="polite"></p>
+                <p id="selected-student" class="student-status" hidden></p>
+                <div class="portal-table-wrap">
+                    <table class="student-table" aria-label="Students">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Year</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-rows">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const api = "/api/students";
+        const form = document.getElementById("student-form");
+        const saveButton = document.getElementById("save-student");
+        const cancelButton = document.getElementById("cancel-edit");
+        const searchForm = document.getElementById("student-search-form");
+        const searchInput = document.getElementById("student-search");
+        const searchButton = document.getElementById("search-student");
+        const clearSearchButton = document.getElementById("clear-search");
+        const studentRows = document.getElementById("student-rows");
+        const statusMessage = document.getElementById("student-status");
+        const selectedStudent = document.getElementById("selected-student");
+        const fields = {
+            name: document.getElementById("student-name"),
+            email: document.getElementById("student-email"),
+            course: document.getElementById("student-course"),
+            yearLevel: document.getElementById("student-year-level")
+        };
+        let editingId = null;
+        let searchQuery = "";
+        let busy = false;
+
+        function showMessage(message, isError = false) {
+            statusMessage.textContent = message;
+            statusMessage.dataset.error = String(isError);
+        }
+
+        function showSelectedStudent(student) {
+            selectedStudent.hidden = false;
+            selectedStudent.textContent = "Selected by ID: " + student._id + " | " + student.name + " | " + student.email + " | " + student.course + " | Year " + student.yearLevel;
+        }
+
+        function clearSelectedStudent() {
+            selectedStudent.hidden = true;
+            selectedStudent.textContent = "";
+        }
+
+        function setBusy(value) {
+            busy = value;
+            saveButton.disabled = value;
+            cancelButton.disabled = value;
+            searchInput.disabled = value;
+            searchButton.disabled = value;
+            clearSearchButton.disabled = value;
+            Object.values(fields).forEach((input) => input.disabled = value);
+            studentRows.querySelectorAll("button").forEach((button) => button.disabled = value);
+        }
+
+        function resetForm() {
+            form.reset();
+            editingId = null;
+            saveButton.textContent = "Add student";
+            cancelButton.hidden = true;
+        }
+
+        async function request(url, options = {}) {
+            const response = await fetch(url, options);
+            if (response.status === 204) return null;
+
+            const contentType = response.headers.get("content-type") || "";
+            const data = contentType.includes("application/json") ? await response.json() : null;
+            if (!response.ok) {
+                const message = data && data.message ? data.message : "Unable to complete the request.";
+                const error = new Error(message.includes("duplicate key") ? "Email is already in use." : message);
+                error.status = response.status;
+                throw error;
+            }
+            if (data === null) throw new Error("Unexpected server response.");
+            return data;
+        }
+
+        function renderStudents(students, emptyMessage = "No students yet.") {
+            studentRows.replaceChildren();
+            if (students.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 5;
+                cell.textContent = emptyMessage;
+                row.appendChild(cell);
+                studentRows.appendChild(row);
+                return;
+            }
+
+            students.forEach((student) => {
+                const row = document.createElement("tr");
+                ["name", "email", "course", "yearLevel"].forEach((field) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = student[field];
+                    row.appendChild(cell);
+                });
+
+                const actions = document.createElement("td");
+                const buttons = document.createElement("div");
+                buttons.className = "student-row-actions";
+                ["view", "edit", "delete"].forEach((action) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = action === "view" ? "View" : action === "edit" ? "Edit" : "Delete";
+                    button.dataset.action = action;
+                    button.dataset.id = student._id;
+                    button.disabled = busy;
+                    button.setAttribute("aria-label", button.textContent + " " + student.name);
+                    buttons.appendChild(button);
+                });
+                actions.appendChild(buttons);
+                row.appendChild(actions);
+                studentRows.appendChild(row);
+            });
+        }
+
+        async function loadStudents(query = searchQuery) {
+            if (!query) {
+                const result = await request(api);
+                const students = result.data;
+                renderStudents(students);
+                return students.length;
+            }
+
+            try {
+                const result = await request(api + "/search?email=" + encodeURIComponent(query));
+                const student = result.data;
+                renderStudents([student]);
+                return 1;
+            } catch (error) {
+                if (error.status !== 404) throw error;
+                renderStudents([], "No student matches your search.");
+                return 0;
+            }
+        }
+
+        async function searchStudents(query) {
+            if (busy) return;
+            setBusy(true);
+            showMessage("");
+
+            try {
+                const count = await loadStudents(query);
+                searchQuery = query;
+                searchInput.value = query;
+                showMessage(query ? (count ? "Showing the matching student." : "No student matches your search.") : "");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            searchStudents(searchInput.value.trim());
+        });
+
+        clearSearchButton.addEventListener("click", async () => {
+            if (busy) return;
+            await searchStudents("");
+            searchInput.focus();
+        });
+
+        searchInput.addEventListener("input", () => {
+            if (!searchInput.value && searchQuery) searchStudents("");
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (busy) return;
+            const updating = editingId !== null;
+            const student = {
+                name: fields.name.value,
+                email: fields.email.value,
+                course: fields.course.value,
+                yearLevel: Number(fields.yearLevel.value)
+            };
+            setBusy(true);
+            showMessage("");
+
+            try {
+                await request(updating ? api + "/" + encodeURIComponent(editingId) : api, {
+                    method: updating ? "PUT" : "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(student)
+                });
+                resetForm();
+                await loadStudents();
+                showMessage(updating ? "Changes saved." : "Student added.");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
+        cancelButton.addEventListener("click", () => {
+            resetForm();
+            showMessage("");
+            fields.name.focus();
+        });
+
+        studentRows.addEventListener("click", async (event) => {
+            const button = event.target.closest("button[data-action]");
+            if (!button || busy) return;
+            const id = button.dataset.id;
+            const action = button.dataset.action;
+            if (action === "delete" && !window.confirm("Delete this student?")) return;
+            setBusy(true);
+            showMessage("");
+
+            try {
+                const url = api + "/" + encodeURIComponent(id);
+                if (action === "view") {
+                    const result = await request(url);
+                    const student = result.data;
+                    showSelectedStudent(student);
+                    showMessage("Student displayed using its MongoDB ID.");
+                } else if (action === "edit") {
+                    const result = await request(url);
+                    const student = result.data;
+                    Object.keys(fields).forEach((field) => fields[field].value = student[field]);
+                    editingId = id;
+                    saveButton.textContent = "Save changes";
+                    cancelButton.hidden = false;
+                } else {
+                    await request(url, { method: "DELETE" });
+                    if (editingId === id) resetForm();
+                    if (selectedStudent.textContent.includes(id)) clearSelectedStudent();
+                    await loadStudents();
+                    showMessage("Student deleted.");
+                }
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+            if (action === "edit" && editingId === id) fields.name.focus();
+        });
+
+        setBusy(true);
+        loadStudents()
+            .catch((error) => {
+                studentRows.replaceChildren();
+                showMessage(error.message, true);
+            })
+            .finally(() => setBusy(false));
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Administrator navigation">
+                <a href="/admin/dashboard?role=admin" aria-current="page">Dashboard</a>
+                <a href="/admin/users?role=admin">Users</a>
+                <a href="/admin/settings?role=admin">Settings</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">AD</span>
+                <h1 id="page-title" class="portal-heading">Admin Dashboard<span class="title-dot" aria-hidden="true">.</span></h1>
+                <div class="portal-grid">
+                    <article class="portal-card">
+                        <h2>Academic term</h2>
+                        <p class="portal-stat">2026–2027</p>
+                    </article>
+                
+                </div>
+                <div class="portal-actions">
+                    <a class="button" href="/admin/users?role=admin">Manage users <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/admin/settings?role=admin">View system settings</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher management | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home">Campus Portal</a>
+            <nav aria-label="Main navigation">
+                <a href="/home">Home</a>
+                <a href="/api/addStudent">Students</a>
+                <a href="/api/addTeacher" aria-current="page">Teachers</a>
+            </nav>
+        </header>
+        <main id="main-content">
+            <section class="page-panel" aria-labelledby="page-title">
+                <h1 id="page-title">Teacher management</h1>
+                <form id="teacher-form" class="student-form student-management-form">
+                    <div class="form-field">
+                        <label for="teacher-name">Name</label>
+                        <input type="text" id="teacher-name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="teacher-email">Email</label>
+                        <input type="email" id="teacher-email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="teacher-department">Department</label>
+                        <input type="text" id="teacher-department" required>
+                    </div>
+                    <div class="student-form-actions">
+                        <button id="save-teacher" type="submit">Add teacher</button>
+                        <button id="cancel-edit" type="button" hidden>Cancel</button>
+                    </div>
+                </form>
+                <form id="teacher-search-form" class="student-form student-search-form" role="search">
+                    <div class="form-field">
+                        <label for="teacher-search">Search teacher by email</label>
+                        <input type="search" id="teacher-search" name="email" placeholder="teacher@example.com" maxlength="254" aria-describedby="teacher-search-help">
+                    </div>
+                    <div class="student-search-actions">
+                        <button id="search-teacher" type="submit">Search</button>
+                        <button id="clear-search" type="button">Show all</button>
+                    </div>
+                    <p id="teacher-search-help" class="student-search-help">Enter an exact email address to show one matching teacher.</p>
+                </form>
+                <p id="teacher-status" class="student-status" role="status" aria-live="polite"></p>
+                <p id="selected-teacher" class="student-status" hidden></p>
+                <div class="portal-table-wrap">
+                    <table class="student-table" aria-label="Teachers">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-rows">
+                            <tr><td colspan="4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const api = "/api/teachers";
+        const form = document.getElementById("teacher-form");
+        const saveButton = document.getElementById("save-teacher");
+        const cancelButton = document.getElementById("cancel-edit");
+        const searchForm = document.getElementById("teacher-search-form");
+        const searchInput = document.getElementById("teacher-search");
+        const searchButton = document.getElementById("search-teacher");
+        const clearSearchButton = document.getElementById("clear-search");
+        const teacherRows = document.getElementById("teacher-rows");
+        const statusMessage = document.getElementById("teacher-status");
+        const selectedTeacher = document.getElementById("selected-teacher");
+        const fields = {
+            name: document.getElementById("teacher-name"),
+            email: document.getElementById("teacher-email"),
+            department: document.getElementById("teacher-department")
+        };
+        let editingId = null;
+        let searchQuery = "";
+        let busy = false;
+
+        function showMessage(message, isError = false) {
+            statusMessage.textContent = message;
+            statusMessage.dataset.error = String(isError);
+        }
+
+        function showSelectedTeacher(teacher) {
+            selectedTeacher.hidden = false;
+            selectedTeacher.textContent = "Selected by ID: " + teacher._id + " | " + teacher.name + " | " + teacher.email + " | " + teacher.department;
+        }
+
+        function clearSelectedTeacher() {
+            selectedTeacher.hidden = true;
+            selectedTeacher.textContent = "";
+        }
+
+        function setBusy(value) {
+            busy = value;
+            saveButton.disabled = value;
+            cancelButton.disabled = value;
+            searchInput.disabled = value;
+            searchButton.disabled = value;
+            clearSearchButton.disabled = value;
+            Object.values(fields).forEach((input) => input.disabled = value);
+            teacherRows.querySelectorAll("button").forEach((button) => button.disabled = value);
+        }
+
+        function resetForm() {
+            form.reset();
+            editingId = null;
+            saveButton.textContent = "Add teacher";
+            cancelButton.hidden = true;
+        }
+
+        async function request(url, options = {}) {
+            const response = await fetch(url, options);
+            const data = await response.json();
+
+            if (!response.ok) {
+                const error = new Error(data.message || "Unable to complete the request.");
+                error.status = response.status;
+                throw error;
+            }
+
+            return data;
+        }
+
+        function renderTeachers(teachers) {
+            teacherRows.replaceChildren();
+            if (teachers.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 4;
+                cell.textContent = "No teachers yet.";
+                row.appendChild(cell);
+                teacherRows.appendChild(row);
+                return;
+            }
+
+            teachers.forEach((teacher) => {
+                const row = document.createElement("tr");
+                ["name", "email", "department"].forEach((field) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = teacher[field];
+                    row.appendChild(cell);
+                });
+
+                const actions = document.createElement("td");
+                const buttons = document.createElement("div");
+                buttons.className = "student-row-actions";
+                ["view", "edit", "delete"].forEach((action) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = action === "view" ? "View" : action === "edit" ? "Edit" : "Delete";
+                    button.dataset.action = action;
+                    button.dataset.id = teacher._id;
+                    button.disabled = busy;
+                    buttons.appendChild(button);
+                });
+                actions.appendChild(buttons);
+                row.appendChild(actions);
+                teacherRows.appendChild(row);
+            });
+        }
+
+        async function loadTeachers(query = searchQuery) {
+            if (!query) {
+                const result = await request(api);
+                renderTeachers(result.data);
+                return result.data.length;
+            }
+
+            try {
+                const result = await request(api + "/search?email=" + encodeURIComponent(query));
+                renderTeachers([result.data]);
+                return 1;
+            } catch (error) {
+                if (error.status !== 404) throw error;
+                renderTeachers([]);
+                return 0;
+            }
+        }
+
+        async function searchTeachers(query) {
+            if (busy) return;
+            setBusy(true);
+            showMessage("");
+
+            try {
+                const count = await loadTeachers(query);
+                searchQuery = query;
+                searchInput.value = query;
+                showMessage(query ? (count ? "Showing the matching teacher." : "No teacher matches your search.") : "");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            searchTeachers(searchInput.value.trim());
+        });
+
+        clearSearchButton.addEventListener("click", async () => {
+            if (busy) return;
+            await searchTeachers("");
+            searchInput.focus();
+        });
+
+        searchInput.addEventListener("input", () => {
+            if (!searchInput.value && searchQuery) searchTeachers("");
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (busy) return;
+            const updating = editingId !== null;
+            const teacher = {
+                name: fields.name.value,
+                email: fields.email.value,
+                department: fields.department.value
+            };
+            setBusy(true);
+            showMessage("");
+
+            try {
+                await request(updating ? api + "/" + encodeURIComponent(editingId) : api, {
+                    method: updating ? "PUT" : "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(teacher)
+                });
+                resetForm();
+                await loadTeachers();
+                showMessage(updating ? "Teacher updated." : "Teacher added.");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
+        cancelButton.addEventListener("click", () => {
+            resetForm();
+            clearSelectedTeacher();
+            showMessage("");
+        });
+
+        teacherRows.addEventListener("click", async (event) => {
+            const button = event.target.closest("button[data-action]");
+            if (!button || busy) return;
+            const id = button.dataset.id;
+            const action = button.dataset.action;
+            if (action === "delete" && !window.confirm("Delete this teacher?")) return;
+            setBusy(true);
+            showMessage("");
+
+            try {
+                const result = await request(api + "/" + encodeURIComponent(id), action === "delete" ? { method: "DELETE" } : {});
+                if (action === "view") {
+                    showSelectedTeacher(result.data);
+                    showMessage("Teacher displayed using its MongoDB ID.");
+                } else if (action === "edit") {
+                    Object.keys(fields).forEach((field) => fields[field].value = result.data[field]);
+                    editingId = id;
+                    saveButton.textContent = "Save changes";
+                    cancelButton.hidden = false;
+                } else {
+                    if (editingId === id) resetForm();
+                    if (selectedTeacher.textContent.includes(id)) clearSelectedTeacher();
+                    await loadTeachers();
+                    showMessage("Teacher deleted.");
+                }
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
+        setBusy(true);
+        loadTeachers()
+            .catch((error) => showMessage(error.message, true))
+            .finally(() => setBusy(false));
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Information | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <a class="brand" href="/home" aria-label="Campus Portal home">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>Campus Portal</span>
+            </a>
+            <nav aria-label="Student navigation">
+                <a href="/student/dashboard?role=student">Dashboard</a>
+                <a href="/student/grades?role=student">Grades</a>
+                <a href="/student/enrollment?role=student" aria-current="page">Enrollment</a>
+                <a href="/home">Portal home</a>
+            </nav>
+        </header>
+        <main id="main-content" class="portal-main">
+            <section class="page-panel portal-panel" aria-labelledby="page-title">
+                <span class="page-number" aria-hidden="true">ST</span>
+                <h1 id="page-title" class="portal-heading">Enrollment Information<span class="title-dot" aria-hidden="true">.</span></h1>
+                <div class="portal-grid">
+                    <article class="portal-card">
+                        <h2>Enrollment record</h2>
+                        <p><strong>Student:</strong> Alex Reyes</p>
+                        <p><strong>Program and section:</strong> BSIT 3A</p>
+                        <p><strong>Term:</strong> First semester, 2026–2027</p>
+                    </article>
+                    <article class="portal-card">
+                        <h2>Registration status</h2>
+                        <p><span class="portal-status">Enrolled</span></p>
+                        <p>3 subjects &middot; 9 units</p>
+                    </article>
+                </div>
+                <div class="portal-table-wrap">
+                    <table class="portal-table">
+                        <caption>Enrolled subjects</caption>
+                        <thead><tr><th scope="col">Code</th><th scope="col">Subject</th><th scope="col">Units</th></tr></thead>
+                        <tbody>
+                            <tr><td>ELEC 3</td><td>Special Topics in Web and Mobile 1</td><td>3</td></tr>
+                            <tr><td>IT 301</td><td>Database Management</td><td>3</td></tr>
+                            <tr><td>IT 302</td><td>Systems Analysis and Design</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+
