@@ -322,6 +322,37 @@ th {
     width: 150px;
 }
 
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.pagination-controls[hidden] {
+    display: none;
+}
+
+.pagination-controls button {
+    padding: 8px 14px;
+    border: 1px solid #3f7155;
+    font: inherit;
+    color: #ffffff;
+    background: #3f7155;
+    cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.pagination-controls button:focus-visible {
+    outline: 2px solid #36594a;
+    outline-offset: 2px;
+}
+
 .student-row-actions {
     display: flex;
     align-items: center;

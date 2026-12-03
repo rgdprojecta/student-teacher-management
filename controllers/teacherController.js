@@ -14,9 +14,21 @@ exports.createTeacher = async (req, res, next) => {
 
 exports.getTeachers = async (req, res, next) => {
     try {
-        const teachers = await Teacher.find();
+        const limit = 5;
+        const totalCount = await Teacher.countDocuments();
+        const totalPages = Math.ceil(totalCount / limit);
+        const requestedPage = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
+        const page = Math.min(requestedPage, Math.max(totalPages, 1));
+        const teachers = await Teacher.find()
+            .sort({ _id: 1 })
+            .skip((page - 1) * limit)
+            .limit(limit);
+
         res.status(200).json({
-            count: teachers.length,
+            count: totalCount,
+            page,
+            totalPages,
+            limit,
             data: teachers
         });
     } catch (error) {

@@ -66,6 +66,11 @@
                         </tbody>
                     </table>
                 </div>
+                <div id="teacher-pagination" class="pagination-controls" aria-label="Teacher pages">
+                    <button id="teacher-previous-page" type="button" disabled>Previous</button>
+                    <span id="teacher-page-info" aria-live="polite">Page 1 of 1</span>
+                    <button id="teacher-next-page" type="button" disabled>Next</button>
+                </div>
             </section>
         </main>
     </div>
@@ -79,6 +84,10 @@
         const searchButton = document.getElementById("search-teacher");
         const clearSearchButton = document.getElementById("clear-search");
         const teacherRows = document.getElementById("teacher-rows");
+        const paginationControls = document.getElementById("teacher-pagination");
+        const previousPageButton = document.getElementById("teacher-previous-page");
+        const nextPageButton = document.getElementById("teacher-next-page");
+        const pageInfo = document.getElementById("teacher-page-info");
         const statusMessage = document.getElementById("teacher-status");
         const selectedTeacher = document.getElementById("selected-teacher");
         const fields = {
@@ -88,6 +97,8 @@
         };
         let editingId = null;
         let searchQuery = "";
+        let currentPage = 1;
+        let totalPages = 1;
         let busy = false;
 
         function showMessage(message, isError = false) {
@@ -114,6 +125,14 @@
             clearSearchButton.disabled = value;
             Object.values(fields).forEach((input) => input.disabled = value);
             teacherRows.querySelectorAll("button").forEach((button) => button.disabled = value);
+            updatePaginationControls();
+        }
+
+        function updatePaginationControls() {
+            const displayedTotalPages = Math.max(totalPages, 1);
+            pageInfo.textContent = "Page " + Math.min(currentPage, displayedTotalPages) + " of " + displayedTotalPages;
+            previousPageButton.disabled = busy || currentPage <= 1;
+            nextPageButton.disabled = busy || currentPage >= totalPages;
         }
 
         function resetForm() {
@@ -176,17 +195,23 @@
 
         async function loadTeachers(query = searchQuery) {
             if (!query) {
-                const result = await request(api);
+                const result = await request(api + "?page=" + currentPage);
+                currentPage = result.page;
+                totalPages = result.totalPages;
+                paginationControls.hidden = false;
                 renderTeachers(result.data);
+                updatePaginationControls();
                 return result.data.length;
             }
 
             try {
                 const result = await request(api + "/search?email=" + encodeURIComponent(query));
+                paginationControls.hidden = true;
                 renderTeachers([result.data]);
                 return 1;
             } catch (error) {
                 if (error.status !== 404) throw error;
+                paginationControls.hidden = true;
                 renderTeachers([]);
                 return 0;
             }
@@ -194,6 +219,7 @@
 
         async function searchTeachers(query) {
             if (busy) return;
+            if (!query) currentPage = 1;
             setBusy(true);
             showMessage("");
 
@@ -220,6 +246,34 @@
             searchInput.focus();
         });
 
+        previousPageButton.addEventListener("click", async () => {
+            if (busy || currentPage <= 1) return;
+            currentPage -= 1;
+            setBusy(true);
+            showMessage("");
+            try {
+                await loadTeachers("");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
+        nextPageButton.addEventListener("click", async () => {
+            if (busy || currentPage >= totalPages) return;
+            currentPage += 1;
+            setBusy(true);
+            showMessage("");
+            try {
+                await loadTeachers("");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
         searchInput.addEventListener("input", () => {
             if (!searchInput.value && searchQuery) searchTeachers("");
         });
@@ -243,6 +297,7 @@
                     body: JSON.stringify(teacher)
                 });
                 resetForm();
+                if (!updating) currentPage = 1;
                 await loadTeachers();
                 showMessage(updating ? "Teacher updated." : "Teacher added.");
             } catch (error) {

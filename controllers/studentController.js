@@ -14,9 +14,21 @@ exports.createStudent = async (req, res, next) => {
 
 exports.getStudents = async (req, res, next) => {
     try {
-        const students = await Student.find();
+        const limit = 5;
+        const totalCount = await Student.countDocuments();
+        const totalPages = Math.ceil(totalCount / limit);
+        const requestedPage = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
+        const page = Math.min(requestedPage, Math.max(totalPages, 1));
+        const students = await Student.find()
+            .sort({ _id: 1 })
+            .skip((page - 1) * limit)
+            .limit(limit);
+
         res.status(200).json({
-            count: students.length,
+            count: totalCount,
+            page,
+            totalPages,
+            limit,
             data: students
         });
     } catch (error) {
