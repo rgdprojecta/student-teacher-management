@@ -15,11 +15,14 @@
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Student navigation">
-                <a href="/student/dashboard?role=student" aria-current="page">Dashboard</a>
-                <a href="/student/grades?role=student">Grades</a>
-                <a href="/student/enrollment?role=student">Enrollment</a>
+                <a href="/student/dashboard" aria-current="page">Dashboard</a>
+                <a href="/student/grades">Grades</a>
+                <a href="/student/enrollment">Enrollment</a>
                 <a href="/home">Portal home</a>
             </nav>
+            <form class="logout-form" action="/logout" method="post">
+                <button type="submit">Sign out</button>
+            </form>
         </header>
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
@@ -40,8 +43,8 @@
                     </article>
                 </div>
                 <div class="portal-actions">
-                    <a class="button" href="/student/grades?role=student">View my grades <span aria-hidden="true">&rarr;</span></a>
-                    <a class="portal-link" href="/student/enrollment?role=student">View enrollment information</a>
+                    <a class="button" href="/student/grades">View my grades <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/student/enrollment">View enrollment information</a>
                 </div>
             </section>
         </main>

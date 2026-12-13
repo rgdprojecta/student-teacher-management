@@ -500,3 +500,768 @@ th {
 .student-table tbody tr:hover {
     background: #e6f1e8;
 }
+
+/* Clean campus system layout */
+:root {
+    color-scheme: light;
+    --page-bg: #f3f6f4;
+    --surface: #ffffff;
+    --surface-muted: #f7faf8;
+    --text: #25352c;
+    --text-muted: #68776e;
+    --border: #dfe7e1;
+    --brand: #315b46;
+    --brand-strong: #254a38;
+    --brand-soft: #e8f1eb;
+    --danger: #a3413c;
+    --shadow: 0 12px 32px rgba(30, 55, 39, 0.06);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--page-bg);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.site-wrapper {
+    width: min(1480px, 100%);
+    min-height: 100vh;
+    grid-template-columns: 246px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+}
+
+.site-header {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    height: calc(100vh - 48px);
+    min-height: 520px;
+    flex-direction: column;
+    padding: 22px 16px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px 20px;
+    color: var(--text);
+    font-size: 16px;
+    letter-spacing: -0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 12px;
+    color: #ffffff;
+    background: var(--brand);
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+nav {
+    gap: 6px;
+    margin-top: 12px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 9px;
+    color: #526158;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+nav a:hover {
+    color: var(--brand-strong);
+    background: var(--surface-muted);
+}
+
+nav a[aria-current="page"] {
+    border: 0;
+    color: var(--brand-strong);
+    background: var(--brand-soft);
+    font-weight: 650;
+}
+
+main {
+    padding: 10px 0;
+}
+
+.page-panel {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    margin-bottom: 14px;
+    color: #1f3026;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    color: #26382e;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+.portal-main {
+    display: grid;
+    align-content: start;
+    gap: 22px;
+}
+
+.portal-heading {
+    max-width: 760px;
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.portal-lead {
+    max-width: 680px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.portal-home-actions {
+    margin-top: 24px;
+}
+
+.workspace-section {
+    padding: 6px 2px 12px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 4px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.section-heading > p {
+    margin: 0 0 2px;
+    font-size: 13px;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.portal-card {
+    display: flex;
+    min-width: 0;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    box-shadow: 0 4px 14px rgba(30, 55, 39, 0.035);
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.portal-card:hover {
+    transform: translateY(-2px);
+    border-color: #c7d7cc;
+    box-shadow: 0 10px 24px rgba(30, 55, 39, 0.08);
+}
+
+.portal-card h2 {
+    margin: 12px 0 6px;
+}
+
+.portal-card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.portal-role-grid .portal-card {
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.role-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--brand);
+    background: var(--brand-soft);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.portal-role-grid .button {
+    margin-top: auto;
+}
+
+.portal-stat {
+    margin: 4px 0;
+    color: var(--brand);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.portal-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #286044;
+    background: #e7f4eb;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.portal-actions {
+    gap: 10px;
+}
+
+.button,
+.student-form button,
+.student-row-actions button,
+.pagination-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--brand);
+    border-radius: 9px;
+    color: #ffffff;
+    background: var(--brand);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.button:hover,
+.student-form button:hover,
+.student-row-actions button:hover,
+.pagination-controls button:hover:not(:disabled) {
+    border-color: var(--brand-strong);
+    color: #ffffff;
+    background: var(--brand-strong);
+}
+
+.button:active,
+.student-form button:active,
+.pagination-controls button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.button-secondary,
+.student-form button[type="button"],
+.student-row-actions button {
+    border-color: var(--border);
+    color: #40564a;
+    background: var(--surface);
+}
+
+.button-secondary:hover,
+.student-form button[type="button"]:hover,
+.student-row-actions button:hover {
+    border-color: #bed0c3;
+    color: var(--brand-strong);
+    background: var(--surface-muted);
+}
+
+.portal-link {
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.portal-link:hover {
+    color: var(--brand-strong);
+    text-decoration: underline;
+}
+
+.portal-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+table {
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom-color: #e7ede8;
+}
+
+th {
+    color: #526158;
+    background: #f5f8f6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.portal-table-wrap tbody tr:hover,
+.student-table tbody tr:hover {
+    background: #f6faf7;
+}
+
+.student-form {
+    max-width: 720px;
+}
+
+.student-form label {
+    color: #42544a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.student-form input {
+    min-height: 42px;
+    border: 1px solid #d5e0d8;
+    border-radius: 8px;
+    color: var(--text);
+    background: #ffffff;
+}
+
+.student-form input::placeholder {
+    color: #99a59d;
+}
+
+.student-form input:focus-visible {
+    border-color: #6f9b7c;
+    outline: 3px solid rgba(85, 135, 99, 0.15);
+    outline-offset: 1px;
+}
+
+.student-status:not(:empty) {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #dce9df;
+    border-radius: 9px;
+    background: #f5faf6;
+    font-size: 14px;
+}
+
+.student-status[data-error="true"] {
+    border-color: #f0d6d3;
+    background: #fff7f6;
+}
+
+.pagination-controls {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.pagination-controls button {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.student-row-actions {
+    gap: 6px;
+}
+
+.student-row-actions button {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+.confirm-dialog {
+    border-radius: 14px;
+}
+
+.confirm-dialog-actions button {
+    min-height: 40px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+button:focus-visible,
+.button:focus-visible,
+nav a:focus-visible,
+.portal-link:focus-visible {
+    outline: 3px solid rgba(67, 126, 85, 0.28);
+    outline-offset: 2px;
+}
+
+.logout-form {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.logout-form button {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: #48594f;
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-form button:hover {
+    border-color: #cbd8cf;
+    color: var(--brand-strong);
+    background: var(--surface-muted);
+}
+
+.account-form-section {
+    margin-top: 30px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface-muted);
+}
+
+.account-form-section > h2 {
+    margin-bottom: 16px;
+}
+
+.account-form {
+    margin-top: 0;
+}
+
+.student-form select,
+.auth-form select {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #d5e0d8;
+    border-radius: 8px;
+    color: var(--text);
+    background: #ffffff;
+    font: inherit;
+}
+
+.student-form select:focus-visible,
+.auth-form select:focus-visible {
+    border-color: #6f9b7c;
+    outline: 3px solid rgba(85, 135, 99, 0.15);
+    outline-offset: 1px;
+}
+
+.form-help {
+    margin: 12px 0 0;
+    font-size: 13px;
+}
+
+.account-delete-button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #ebd3d1;
+    border-radius: 8px;
+    color: var(--danger);
+    background: #fffafa;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.account-delete-button:hover {
+    border-color: #e0b9b5;
+    background: #fff2f1;
+}
+
+.auth-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 15% 8%, rgba(207, 226, 214, 0.6), transparent 34%),
+        var(--page-bg);
+}
+
+.auth-shell {
+    width: min(100%, 460px);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 22px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-card {
+    padding: clamp(24px, 6vw, 38px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px rgba(30, 55, 39, 0.1);
+}
+
+.auth-card h1 {
+    margin-bottom: 8px;
+    font-size: 27px;
+}
+
+.auth-intro {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+}
+
+.auth-form .form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.auth-form label {
+    color: #42544a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.auth-form input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 11px;
+    border: 1px solid #d5e0d8;
+    border-radius: 8px;
+    color: var(--text);
+    background: #ffffff;
+    font: inherit;
+}
+
+.auth-form input:focus-visible {
+    border-color: #6f9b7c;
+    outline: 3px solid rgba(85, 135, 99, 0.15);
+    outline-offset: 1px;
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 10px 16px;
+    border: 1px solid var(--brand);
+    border-radius: 9px;
+    color: #ffffff;
+    background: var(--brand);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.auth-submit:hover {
+    border-color: var(--brand-strong);
+    background: var(--brand-strong);
+}
+
+.auth-feedback {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border: 1px solid #f0d6d3;
+    border-radius: 8px;
+    color: #8c3934;
+    background: #fff7f6;
+    font-size: 13px;
+}
+
+.auth-feedback[data-success="true"] {
+    border-color: #d4e7d9;
+    color: #286044;
+    background: #f4faf5;
+}
+
+.auth-help,
+.auth-footer {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-footer a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .site-wrapper {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .site-header {
+        top: 16px;
+        height: calc(100vh - 32px);
+        min-height: 480px;
+        padding: 18px 12px;
+    }
+
+    .page-panel {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 720px) {
+    .site-wrapper {
+        display: block;
+        padding: 12px;
+    }
+
+    .site-header {
+        position: static;
+        height: auto;
+        min-height: 0;
+        margin-bottom: 16px;
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        padding: 4px 4px 10px;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 4px;
+    }
+
+    nav a {
+        min-height: 38px;
+        padding: 8px 10px;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .portal-main {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 6px;
+    }
+
+    .page-panel {
+        padding: 20px 16px;
+        border-radius: 13px;
+    }
+
+    .student-form.student-management-form,
+    .student-form.student-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form.student-search-form {
+        align-items: stretch;
+    }
+
+    .portal-home-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .portal-home-actions .button {
+        width: 100%;
+    }
+
+    .confirm-dialog-content {
+        padding: 20px;
+    }
+
+    .account-form-section {
+        padding: 16px;
+    }
+}

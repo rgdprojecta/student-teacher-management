@@ -4,10 +4,15 @@ const express = require("express");
 const path = require("path");
 const Student = require("./models/Student");
 const connectDB = require("./config/database");
+const bootstrapAdmin = require("./config/bootstrapAdmin");
+const authMiddleware = require("./middleware/authMiddleware");
+const roleMiddleware = require("./middleware/roleMiddleware");
+const authRoutes = require("./routes/authRoutes");
 const studentPortalRoutes = require("./routes/studentPortalRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const teacherPortalRoutes = require("./routes/teacherPortalRoutes");
 const staffRoutes = require("./routes/staffRoutes");
+const userRoutes = require("./routes/userRoutes");
 const studentDatabaseRoutes = require("./routes/studentDatabaseRoutes");
 const studentRoute = require("./routes/studentRoute");
 const teacherRoute = require("./routes/teacherRoute");
@@ -16,6 +21,7 @@ const maintenanceMiddleware = require("./middleware/maintenanceMiddleware");
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
+app.set("trust proxy", 1);
 
 function requestLogger(req, res, next) {
     console.log(req.method, req.url);
@@ -38,23 +44,26 @@ app.use(express.json({ limit: "100kb" }));
 // read form data.
 app.use(express.urlencoded({ extended: true }));
 
+app.use(authMiddleware);
+app.use(authRoutes);
 app.use("/admin", adminRoutes);
 app.use("/student", studentPortalRoutes);
 app.use("/teacher", teacherPortalRoutes);
 app.use("/staff", staffRoutes);
-app.use("/api/students", studentRoute);
-app.use("/api/teachers", teacherRoute);
+app.use("/api/users", userRoutes);
+app.use("/api/students", roleMiddleware("admin"), studentRoute);
+app.use("/api/teachers", roleMiddleware("admin"), teacherRoute);
 
 // Router ng student form.
-app.use("/api/addStudent", studentDatabaseRoutes);
-app.use("/api/addTeacher", teacherDatabaseRoutes);
+app.use("/api/addStudent", roleMiddleware("admin"), studentDatabaseRoutes);
+app.use("/api/addTeacher", roleMiddleware("admin"), teacherDatabaseRoutes);
 
 app.get("/styles.css", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "styles.css"));
 });
 
 app.get("/", (req, res) => {
-    res.redirect("/home");
+    res.redirect("/login");
 });
 
 app.get("/home", (req, res) => {
@@ -126,7 +135,7 @@ app.get("/search", (req, res) => {
     });
 });
 
-app.get("/student-search", async (req, res) => {
+app.get("/student-search", roleMiddleware("admin"), async (req, res) => {
     try {
         const course = req.query.course;
 
@@ -158,6 +167,7 @@ app.use(errorHandler);
 async function startServer() {
     try {
         await connectDB();
+        await bootstrapAdmin();
 
         app.listen(process.env.PORT || 3000, () => {
             console.log(`Server is running on http://localhost:${process.env.PORT || 3000}`);

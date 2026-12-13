@@ -15,11 +15,14 @@
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Teacher navigation">
-                <a href="/teacher/dashboard?role=teacher">Dashboard</a>
-                <a href="/teacher/classes?role=teacher" aria-current="page">Classes</a>
-                <a href="/teacher/grades?role=teacher">Grades</a>
+                <a href="/teacher/dashboard">Dashboard</a>
+                <a href="/teacher/classes" aria-current="page">Classes</a>
+                <a href="/teacher/grades">Grades</a>
                 <a href="/home">Portal home</a>
             </nav>
+            <form class="logout-form" action="/logout" method="post">
+                <button type="submit">Sign out</button>
+            </form>
         </header>
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Users | Campus Portal</title>
+    <title>Manage Accounts | Campus Portal</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="portal-page">
@@ -11,35 +11,242 @@
     <div class="site-wrapper">
         <header class="site-header">
             <a class="brand" href="/home" aria-label="Campus Portal home">
-                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span class="brand-mark" aria-hidden="true">RG</span>
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Administrator navigation">
-                <a href="/admin/dashboard?role=admin">Dashboard</a>
-                <a href="/admin/users?role=admin" aria-current="page">Users</a>
-                <a href="/admin/settings?role=admin">Settings</a>
-                <a href="/home">Portal home</a>
+                <a href="/admin/dashboard">Dashboard</a>
+                <a href="/admin/users" aria-current="page">Accounts</a>
+                <a href="/admin/settings">Settings</a>
+                <a href="/home">Campus home</a>
             </nav>
+            <form class="logout-form" action="/logout" method="post">
+                <button type="submit">Sign out</button>
+            </form>
         </header>
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
-                <span class="page-number" aria-hidden="true">AD</span>
-                <h1 id="page-title" class="portal-heading">Manage Users<span class="title-dot" aria-hidden="true">.</span></h1>
-                <div class="portal-table-wrap">
-                    <table class="portal-table">
-                        <caption>User directory</caption>
-                        <thead><tr><th scope="col">Account</th><th scope="col">User group</th><th scope="col">Status</th></tr></thead>
-                        <tbody>
-                            <tr><td>Demo Administrator</td><td>Admin</td><td>Active</td></tr>
-                            <tr><td>Alex Reyes</td><td>Student</td><td>Active</td></tr>
-                            <tr><td>Jamie Santos</td><td>Teacher</td><td>Active</td></tr>
-                            <tr><td>Morgan Cruz</td><td>Non-teaching staff</td><td>Active</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1 id="page-title">Account management</h1>
+                <p class="portal-lead">Create separate sign-in accounts for campus roles and remove accounts that are no longer needed.</p>
+
+                <section class="account-form-section" aria-labelledby="create-account-title">
+                    <h2 id="create-account-title">Create an account</h2>
+                    <form id="account-form" class="student-form student-management-form account-form">
+                        <div class="form-field">
+                            <label for="account-name">Full name</label>
+                            <input id="account-name" name="displayName" type="text" maxlength="100" autocomplete="name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="account-email">Email address</label>
+                            <input id="account-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="account-role">Account type</label>
+                            <select id="account-role" name="role" required>
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="staff">Non-teaching staff</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="account-password">Temporary password</label>
+                            <input id="account-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                        </div>
+                        <div class="student-form-actions">
+                            <button id="create-account" type="submit">Create account</button>
+                        </div>
+                    </form>
+                    <p class="form-help">Use at least 8 characters. Share the temporary password with the account owner securely.</p>
+                </section>
+
+                <p id="account-status" class="student-status" role="status" aria-live="polite"></p>
+
+                <section aria-labelledby="account-list-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">USER DIRECTORY</p>
+                            <h2 id="account-list-title">Accounts</h2>
+                        </div>
+                    </div>
+                    <div class="portal-table-wrap">
+                        <table class="portal-table">
+                            <caption>Campus portal accounts</caption>
+                            <thead>
+                                <tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Account type</th><th scope="col">Actions</th></tr>
+                            </thead>
+                            <tbody id="account-rows">
+                                <tr><td colspan="4">Loading accounts...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </section>
         </main>
     </div>
+    <dialog id="delete-account-dialog" class="confirm-dialog" aria-labelledby="delete-account-title" aria-describedby="delete-account-message">
+        <div class="confirm-dialog-content">
+            <h2 id="delete-account-title">Delete account?</h2>
+            <p id="delete-account-message">This account will no longer be able to sign in. This action cannot be undone.</p>
+            <div class="confirm-dialog-actions">
+                <button id="cancel-delete-account" class="confirm-dialog-cancel" type="button" autofocus>Cancel</button>
+                <button id="confirm-delete-account" class="confirm-dialog-delete" type="button">Delete account</button>
+            </div>
+        </div>
+    </dialog>
+    <script>
+        const api = "/api/users";
+        const accountForm = document.getElementById("account-form");
+        const createButton = document.getElementById("create-account");
+        const accountRows = document.getElementById("account-rows");
+        const statusMessage = document.getElementById("account-status");
+        const deleteDialog = document.getElementById("delete-account-dialog");
+        const cancelDeleteButton = document.getElementById("cancel-delete-account");
+        const confirmDeleteButton = document.getElementById("confirm-delete-account");
+        let busy = false;
+        let pendingDeleteId = null;
+        let resolveDeleteConfirmation = null;
+
+        function showMessage(message, isError = false) {
+            statusMessage.textContent = message;
+            statusMessage.dataset.error = String(isError);
+        }
+
+        function setBusy(value) {
+            busy = value;
+            createButton.disabled = value;
+            accountForm.querySelectorAll("input, select").forEach((field) => field.disabled = value);
+            accountRows.querySelectorAll("button").forEach((button) => button.disabled = value);
+        }
+
+        async function request(url, options = {}) {
+            const response = await fetch(url, options);
+            const contentType = response.headers.get("content-type") || "";
+            const data = contentType.includes("application/json") ? await response.json() : null;
+
+            if (!response.ok) {
+                const error = new Error(data && data.message ? data.message : "Unable to complete the request.");
+                error.status = response.status;
+                throw error;
+            }
+
+            return data;
+        }
+
+        function renderUsers(users) {
+            accountRows.replaceChildren();
+            if (users.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 4;
+                cell.textContent = "No accounts yet.";
+                row.appendChild(cell);
+                accountRows.appendChild(row);
+                return;
+            }
+
+            users.forEach((user) => {
+                const row = document.createElement("tr");
+                [user.displayName, user.email, user.role].forEach((value) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+                const actions = document.createElement("td");
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "account-delete-button";
+                remove.textContent = "Delete";
+                remove.dataset.id = user._id;
+                remove.dataset.name = user.displayName;
+                remove.disabled = busy;
+                actions.appendChild(remove);
+                row.appendChild(actions);
+                accountRows.appendChild(row);
+            });
+        }
+
+        async function loadUsers() {
+            const result = await request(api);
+            renderUsers(result.data);
+        }
+
+        function askDeleteConfirmation(userName) {
+            document.getElementById("delete-account-message").textContent =
+                "Delete the account for " + userName + "? They will no longer be able to sign in.";
+            deleteDialog.showModal();
+            return new Promise((resolve) => {
+                resolveDeleteConfirmation = resolve;
+            });
+        }
+
+        function finishDeleteConfirmation(confirmed) {
+            const resolve = resolveDeleteConfirmation;
+            resolveDeleteConfirmation = null;
+            if (deleteDialog.open) deleteDialog.close();
+            if (resolve) resolve(confirmed);
+        }
+
+        cancelDeleteButton.addEventListener("click", () => finishDeleteConfirmation(false));
+        confirmDeleteButton.addEventListener("click", () => finishDeleteConfirmation(true));
+        deleteDialog.addEventListener("cancel", (event) => {
+            event.preventDefault();
+            finishDeleteConfirmation(false);
+        });
+
+        accountForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (busy) return;
+
+            const account = Object.fromEntries(new FormData(accountForm).entries());
+            setBusy(true);
+            showMessage("");
+
+            try {
+                await request(api, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(account)
+                });
+                accountForm.reset();
+                await loadUsers();
+                showMessage("Account created. Share the temporary password with its owner securely.");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                setBusy(false);
+            }
+        });
+
+        accountRows.addEventListener("click", async (event) => {
+            const button = event.target.closest("button[data-id]");
+            if (!button || busy) return;
+            pendingDeleteId = button.dataset.id;
+            const confirmed = await askDeleteConfirmation(button.dataset.name);
+            if (!confirmed) {
+                pendingDeleteId = null;
+                return;
+            }
+
+            setBusy(true);
+            showMessage("");
+            try {
+                await request(api + "/" + encodeURIComponent(pendingDeleteId), { method: "DELETE" });
+                await loadUsers();
+                showMessage("Account deleted.");
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                pendingDeleteId = null;
+                setBusy(false);
+            }
+        });
+
+        setBusy(true);
+        loadUsers()
+            .catch((error) => showMessage(error.message, true))
+            .finally(() => setBusy(false));
+    </script>
 </body>
 </html>
-

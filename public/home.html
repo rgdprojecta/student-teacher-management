@@ -16,6 +16,7 @@
             </a>
             <nav aria-label="Main navigation">
                 <a href="/home" aria-current="page">Home</a>
+                <a href="/login">Sign in</a>
                 <a href="/dashboard">Dashboard</a>
                 <a href="/contact">Contact Us</a>
                 <a href="/about">About Us</a>
@@ -24,29 +25,48 @@
 
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
-                <span class="page-number" aria-hidden="true">01</span>
-                <h1 id="page-title" class="portal-heading">Campus Portal<span class="title-dot" aria-hidden="true">.</span></h1>
+                <p class="eyebrow">CAMPUS MANAGEMENT SYSTEM</p>
+                <h1 id="page-title" class="portal-heading">Everything you need to manage campus records.</h1>
+                <p class="portal-lead">Use the campus workspace that matches your role, or go straight to student and teacher records.</p>
+                <div class="portal-actions portal-home-actions">
+                    <a class="button" href="/api/addStudent">Manage student records <span aria-hidden="true">&rarr;</span></a>
+                    <a class="button button-secondary" href="/api/addTeacher">Manage teacher records</a>
+                </div>
+            </section>
+
+            <section class="workspace-section" aria-labelledby="workspace-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WORKSPACES</p>
+                        <h2 id="workspace-title">Choose a workspace</h2>
+                    </div>
+                    <p>Quick access to the tools for each campus role.</p>
+                </div>
                 <div class="portal-grid portal-role-grid">
                     <article class="portal-card">
+                        <span class="role-icon" aria-hidden="true">A</span>
                         <h2>Administrator</h2>
-                        <a class="button" href="/admin/dashboard?role=admin">Open admin <span aria-hidden="true">&rarr;</span></a>
+                        <p>Manage campus users and system settings.</p>
+                        <a class="button" href="/login?role=admin">Open admin <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
+                        <span class="role-icon" aria-hidden="true">S</span>
                         <h2>Student</h2>
-                        <a class="button" href="/student/dashboard?role=student">Open student <span aria-hidden="true">&rarr;</span></a>
+                        <p>View enrollment details and grades.</p>
+                        <a class="button" href="/login?role=student">Open student <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
+                        <span class="role-icon" aria-hidden="true">T</span>
                         <h2>Teacher</h2>
-                        <a class="button" href="/teacher/dashboard?role=teacher">Open teacher <span aria-hidden="true">&rarr;</span></a>
+                        <p>Review classes and student grades.</p>
+                        <a class="button" href="/login?role=teacher">Open teacher <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
+                        <span class="role-icon" aria-hidden="true">ST</span>
                         <h2>Non-teaching staff</h2>
-                        <a class="button" href="/staff/dashboard?role=staff">Open staff <span aria-hidden="true">&rarr;</span></a>
+                        <p>Access office records and campus services.</p>
+                        <a class="button" href="/login?role=staff">Open staff <span aria-hidden="true">&rarr;</span></a>
                     </article>
-                </div>
-                <div class="portal-actions">
-                    <a class="button" href="/api/addStudent">Manage students</a>
-                    <a class="button" href="/api/addTeacher">Manage teachers</a>
                 </div>
             </section>
         </main>

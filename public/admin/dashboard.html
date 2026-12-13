@@ -15,11 +15,14 @@
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Administrator navigation">
-                <a href="/admin/dashboard?role=admin" aria-current="page">Dashboard</a>
-                <a href="/admin/users?role=admin">Users</a>
-                <a href="/admin/settings?role=admin">Settings</a>
+                <a href="/admin/dashboard" aria-current="page">Dashboard</a>
+                <a href="/admin/users">Accounts</a>
+                <a href="/admin/settings">Settings</a>
                 <a href="/home">Portal home</a>
             </nav>
+            <form class="logout-form" action="/logout" method="post">
+                <button type="submit">Sign out</button>
+            </form>
         </header>
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
@@ -33,8 +36,8 @@
                 
                 </div>
                 <div class="portal-actions">
-                    <a class="button" href="/admin/users?role=admin">Manage users <span aria-hidden="true">&rarr;</span></a>
-                    <a class="portal-link" href="/admin/settings?role=admin">View system settings</a>
+                    <a class="button" href="/admin/users">Manage users <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/admin/settings">View system settings</a>
                 </div>
             </section>
         </main>

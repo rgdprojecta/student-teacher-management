@@ -15,11 +15,14 @@
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Non-teaching staff navigation">
-                <a href="/staff/dashboard?role=staff" aria-current="page">Dashboard</a>
-                <a href="/staff/records?role=staff">Records</a>
-                <a href="/staff/services?role=staff">Services</a>
+                <a href="/staff/dashboard" aria-current="page">Dashboard</a>
+                <a href="/staff/records">Records</a>
+                <a href="/staff/services">Services</a>
                 <a href="/home">Portal home</a>
             </nav>
+            <form class="logout-form" action="/logout" method="post">
+                <button type="submit">Sign out</button>
+            </form>
         </header>
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
@@ -37,8 +40,8 @@
                     </article>
                 </div>
                 <div class="portal-actions">
-                    <a class="button" href="/staff/records?role=staff">View office records <span aria-hidden="true">&rarr;</span></a>
-                    <a class="portal-link" href="/staff/services?role=staff">View campus services</a>
+                    <a class="button" href="/staff/records">View office records <span aria-hidden="true">&rarr;</span></a>
+                    <a class="portal-link" href="/staff/services">View campus services</a>
                 </div>
             </section>
         </main>

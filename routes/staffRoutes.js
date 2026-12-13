@@ -6,7 +6,7 @@ const router = express.Router();
 router.use(roleMiddleware("staff"));
 
 router.get("/", (req, res) => {
-    res.redirect("/staff/dashboard?role=staff");
+    res.redirect("/staff/dashboard");
 });
 
 router.get("/dashboard", (req, res) => {

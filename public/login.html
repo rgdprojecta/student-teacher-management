@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Campus Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <a class="auth-brand" href="/home" aria-label="RGD Express home">
+            <span class="brand-mark" aria-hidden="true">RG</span>
+            <span>Campus Portal</span>
+        </a>
+        <section class="auth-card" aria-labelledby="login-title">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1 id="login-title">Sign in to your account</h1>
+            <p class="auth-intro">Choose your account type, then enter the email and password assigned to you.</p>
+
+            <p id="login-feedback" class="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+            <form class="auth-form" action="/login" method="post">
+                <div class="form-field">
+                    <label for="account-role">Account type</label>
+                    <select id="account-role" name="role" required>
+                        <option value="admin">Administrator</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="staff">Non-teaching staff</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="account-email">Email address</label>
+                    <input id="account-email" name="email" type="email" autocomplete="username" required>
+                </div>
+                <div class="form-field">
+                    <label for="account-password">Password</label>
+                    <input id="account-password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+                </div>
+                <button class="auth-submit" type="submit">Sign in</button>
+            </form>
+            <p class="auth-help">Need an account? Contact your campus administrator.</p>
+        </section>
+        <p class="auth-footer"><a href="/home">Back to campus home</a></p>
+    </main>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const role = params.get("role");
+        const roleSelect = document.getElementById("account-role");
+        const feedback = document.getElementById("login-feedback");
+
+        if (["admin", "student", "teacher", "staff"].includes(role)) {
+            roleSelect.value = role;
+        }
+
+        if (params.get("error") === "invalid") {
+            feedback.textContent = "Email, password, or account type is incorrect.";
+            feedback.hidden = false;
+            document.getElementById("account-email").focus();
+        } else if (params.get("loggedOut") === "1") {
+            feedback.textContent = "You have signed out.";
+            feedback.dataset.success = "true";
+            feedback.hidden = false;
+        }
+    </script>
+</body>
+</html>

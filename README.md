@@ -10,6 +10,9 @@ A backend application developed using Node.js, Express.js, MongoDB, and Mongoose
 - View a selected student by MongoDB ID
 - Add, view, update, and delete teachers
 - View a selected teacher by MongoDB ID
+- Role-based sign-in for Admin, Student, Teacher, and Staff accounts
+- Admin account creation and removal
+- Student and teacher lists with 5 records per page
 - Validation and centralized error handling
 
 ## Technologies Used
@@ -23,15 +26,23 @@ A backend application developed using Node.js, Express.js, MongoDB, and Mongoose
 ## Project Structure
 
 ```text
-config/database.js              MongoDB connection
+config/bootstrapAdmin.js         Initial admin account setup
+config/database.js               MongoDB connection
+controllers/authController.js    Sign-in and sign-out logic
 controllers/studentController.js Student CRUD logic
 controllers/teacherController.js Teacher CRUD logic
-middleware/errorHandler.js      Centralized error handling
-models/Student.js               Student schema and model
-models/Teacher.js               Teacher schema and model
-routes/studentRoute.js          Student API routes
-routes/teacherRoute.js          Teacher API routes
-app.js                          Main application file
+controllers/userController.js    Admin account management
+middleware/authMiddleware.js     MongoDB-backed sign-in sessions
+middleware/errorHandler.js       Centralized error handling
+models/PortalSession.js           Sign-in session model
+models/Student.js                Student schema and model
+models/Teacher.js                Teacher schema and model
+models/User.js                   Portal account model
+routes/authRoutes.js              Sign-in and sign-out routes
+routes/studentRoute.js           Student API routes
+routes/teacherRoute.js           Teacher API routes
+routes/userRoutes.js             Admin account routes
+app.js                            Main application file
 ```
 
 ## Installation
@@ -49,13 +60,26 @@ npm install
 ```text
 PORT=3000
 MONGO_URI=mongodb://127.0.0.1:27017/student_management
+BOOTSTRAP_ADMIN_EMAIL=admin@example.com
+BOOTSTRAP_ADMIN_PASSWORD=replace-with-a-unique-password-of-at-least-12-characters
 ```
+
+Use a unique password for `BOOTSTRAP_ADMIN_PASSWORD`. Never commit `.env` or real passwords. On first startup, the application creates this administrator account if no admin account exists.
 
 5. Start MongoDB, then run:
 
 ```bash
 npm start
 ```
+
+## Sign-in and accounts
+
+- Open `/login`, choose the account type, then sign in using the account email and password.
+- The first admin account is created from `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD`.
+- Sign in as admin and open **Accounts** to create separate Student, Teacher, Staff, or Admin accounts. New passwords must have at least 8 characters.
+- On Render, add `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` under the web service's Environment settings. Do not put real credentials in GitHub.
+- Passwords are stored as salted hashes. Sign-in sessions are stored in MongoDB and expire after 8 hours; **Sign out** revokes the current session.
+- Student and teacher record management is restricted to signed-in admins. Existing role query strings do not grant access.
 
 ## Student API Endpoints
 
