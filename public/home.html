@@ -11,7 +11,7 @@
     <div class="site-wrapper">
         <header class="site-header">
             <a class="brand" href="/home" aria-label="RGD Express home">
-                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span class="brand-mark" aria-hidden="true">RG</span>
                 <span>Campus Portal</span>
             </a>
             <nav aria-label="Main navigation">
@@ -25,9 +25,9 @@
 
         <main id="main-content" class="portal-main">
             <section class="page-panel portal-panel" aria-labelledby="page-title">
-                <p class="eyebrow">CAMPUS MANAGEMENT SYSTEM</p>
-                <h1 id="page-title" class="portal-heading">Everything you need to manage campus records.</h1>
-                <p class="portal-lead">Use the campus workspace that matches your role, or go straight to student and teacher records.</p>
+                <p class="eyebrow">RGD EXPRESS</p>
+                <h1 id="page-title" class="portal-heading">Campus Portal</h1>
+                <p class="portal-lead">Campus records, all in one place.</p>
                 <div class="portal-actions portal-home-actions">
                     <a class="button" href="/api/addStudent">Manage student records <span aria-hidden="true">&rarr;</span></a>
                     <a class="button button-secondary" href="/api/addTeacher">Manage teacher records</a>
@@ -37,35 +37,29 @@
             <section class="workspace-section" aria-labelledby="workspace-title">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">WORKSPACES</p>
                         <h2 id="workspace-title">Choose a workspace</h2>
                     </div>
-                    <p>Quick access to the tools for each campus role.</p>
                 </div>
                 <div class="portal-grid portal-role-grid">
                     <article class="portal-card">
                         <span class="role-icon" aria-hidden="true">A</span>
                         <h2>Administrator</h2>
-                        <p>Manage campus users and system settings.</p>
-                        <a class="button" href="/login?role=admin">Open admin <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button" href="/login?role=admin" aria-label="Open administrator workspace">Open <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
                         <span class="role-icon" aria-hidden="true">S</span>
                         <h2>Student</h2>
-                        <p>View enrollment details and grades.</p>
-                        <a class="button" href="/login?role=student">Open student <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button" href="/login?role=student" aria-label="Open student workspace">Open <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
                         <span class="role-icon" aria-hidden="true">T</span>
                         <h2>Teacher</h2>
-                        <p>Review classes and student grades.</p>
-                        <a class="button" href="/login?role=teacher">Open teacher <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button" href="/login?role=teacher" aria-label="Open teacher workspace">Open <span aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article class="portal-card">
                         <span class="role-icon" aria-hidden="true">ST</span>
                         <h2>Non-teaching staff</h2>
-                        <p>Access office records and campus services.</p>
-                        <a class="button" href="/login?role=staff">Open staff <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button" href="/login?role=staff" aria-label="Open staff workspace">Open <span aria-hidden="true">&rarr;</span></a>
                     </article>
                 </div>
             </section>

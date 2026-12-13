@@ -8,29 +8,50 @@
 </head>
 <body class="auth-page">
     <main class="auth-shell">
-        <a class="auth-brand" href="/home" aria-label="RGD Express home">
-            <span class="brand-mark" aria-hidden="true">RG</span>
-            <span>Campus Portal</span>
-        </a>
+        <section class="auth-visual" aria-label="Campus Portal">
+            <a class="auth-brand" href="/home" aria-label="RGD Express home">
+                <span class="brand-mark" aria-hidden="true">RG</span>
+                <span>Campus Portal</span>
+            </a>
+            <h1 class="auth-visual-title">Your campus.<br>One portal.</h1>
+            <div class="auth-art" aria-hidden="true">
+                <svg viewBox="0 0 520 340" role="presentation" focusable="false">
+                    <path class="art-hill art-hill-back" d="M0 250C84 194 149 221 213 245s111 29 160-2 99-61 147-38v135H0Z" />
+                    <path class="art-hill art-hill-front" d="M0 277c73-39 132-29 203-5s130 37 192 5 89-42 125-27v90H0Z" />
+                    <path class="art-building-shadow" d="M91 238h333v30H91z" />
+                    <path class="art-building" d="M114 148h286v91H114z" />
+                    <path class="art-roof" d="m91 151 166-94 166 94Z" />
+                    <path class="art-roof-detail" d="M126 142 257 68l132 74" />
+                    <path class="art-pediment" d="m199 148 58-45 58 45Z" />
+                    <path class="art-door" d="M233 184h48v55h-48z" />
+                    <path class="art-door-detail" d="M257 184v55" />
+                    <path class="art-window" d="M139 177h34v34h-34zm62 0h34v34h-34zm106 0h34v34h-34zm62 0h22v34h-22z" />
+                    <path class="art-columns" d="M188 153v83m45-83v28m48-28v28m45-28v83m45-83v83" />
+                    <path class="art-ground" d="M64 269h392" />
+                    <path class="art-tree" d="M57 230c0-20 13-35 29-35s29 15 29 35zm9 0h40l-4 39H70z" />
+                    <path class="art-tree" d="M393 221c0-17 11-30 25-30s25 13 25 30zm8 0h34l-4 48h-26z" />
+                </svg>
+            </div>
+        </section>
         <section class="auth-card" aria-labelledby="login-title">
-            <p class="eyebrow">WELCOME BACK</p>
-            <h1 id="login-title">Sign in to your account</h1>
-            <p class="auth-intro">Choose your account type, then enter the email and password assigned to you.</p>
+            <p class="eyebrow">SIGN IN</p>
+            <h2 id="login-title">Welcome back</h2>
+            <p class="auth-intro">Sign in to continue.</p>
 
             <p id="login-feedback" class="auth-feedback" role="status" aria-live="polite" hidden></p>
 
             <form class="auth-form" action="/login" method="post">
                 <div class="form-field">
-                    <label for="account-role">Account type</label>
+                    <label for="account-role">Role</label>
                     <select id="account-role" name="role" required>
                         <option value="admin">Administrator</option>
                         <option value="student">Student</option>
                         <option value="teacher">Teacher</option>
-                        <option value="staff">Non-teaching staff</option>
+                        <option value="staff">Staff</option>
                     </select>
                 </div>
                 <div class="form-field">
-                    <label for="account-email">Email address</label>
+                    <label for="account-email">Email</label>
                     <input id="account-email" name="email" type="email" autocomplete="username" required>
                 </div>
                 <div class="form-field">
@@ -39,9 +60,8 @@
                 </div>
                 <button class="auth-submit" type="submit">Sign in</button>
             </form>
-            <p class="auth-help">Need an account? Contact your campus administrator.</p>
+            <p class="auth-help">Need an account? Contact your administrator.</p>
         </section>
-        <p class="auth-footer"><a href="/home">Back to campus home</a></p>
     </main>
     <script>
         const params = new URLSearchParams(window.location.search);
