@@ -20,7 +20,7 @@
                 <a href="/teacher/grades" aria-current="page">Grades</a>
                 <a href="/home">Portal home</a>
             </nav>
-            <form class="logout-form" action="/logout" method="post">
+            <form class="logout-form" action="/logout" method="post" onsubmit="return confirm('Are you sure you want to sign out?')">
                 <button type="submit">Sign out</button>
             </form>
         </header>
